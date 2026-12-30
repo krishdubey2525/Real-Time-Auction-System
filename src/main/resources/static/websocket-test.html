@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auction WebSocket Tester</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        #messages {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid gray;
+            min-height: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Real-Time Auction WebSocket Tester</h2>
+
+<h3>1. Buyer Login</h3>
+
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="loginStatus"></p>
+
+<hr>
+
+<h3>2. Connect to Auction</h3>
+
+<input type="number" id="auctionId" placeholder="Auction ID">
+
+<button onclick="connectWebSocket()">Connect</button>
+
+<button onclick="disconnectWebSocket()">Disconnect</button>
+
+<p id="connectionStatus">Disconnected</p>
+
+<hr>
+
+<h3>3. Live Bid Updates</h3>
+
+<div id="messages">
+    Waiting for bid updates...
+</div>
+
+<script>
+
+    let stompClient = null;
+
+    async function login() {
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        try {
+
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Login failed");
+            }
+
+            document.getElementById("loginStatus").innerText =
+                "Login successful: " + result.email;
+
+        } catch (error) {
+
+            document.getElementById("loginStatus").innerText =
+                "Login failed: " + error.message;
+
+        }
+    }
+
+
+    function connectWebSocket() {
+
+        const auctionId =
+            document.getElementById("auctionId").value;
+
+        if (!auctionId) {
+            alert("Enter an auction ID");
+            return;
+        }
+
+        stompClient = new StompJs.Client({
+
+            brokerURL: "ws://localhost:8080/ws",
+
+            reconnectDelay: 5000,
+
+            onConnect: function () {
+
+                document.getElementById("connectionStatus").innerText =
+                    "Connected successfully";
+
+                stompClient.subscribe(
+                    "/topic/auction/" + auctionId,
+                    function (message) {
+
+                        const bid = JSON.parse(message.body);
+
+                        const messageBox =
+                            document.getElementById("messages");
+
+                        const newMessage =
+                            document.createElement("p");
+
+                        newMessage.textContent =
+                            "Bidder: " + bid.bidderName +
+                            " | Amount: ₹" + bid.amount +
+                            " | Time: " + bid.bidTime;
+
+                        messageBox.appendChild(newMessage);
+
+                    }
+                );
+
+            },
+
+            onStompError: function (frame) {
+
+                document.getElementById("connectionStatus").innerText =
+                    "STOMP error: " + frame.headers["message"];
+
+            },
+
+            onWebSocketError: function () {
+
+                document.getElementById("connectionStatus").innerText =
+                    "WebSocket connection error";
+
+            }
+
+        });
+
+        stompClient.activate();
+    }
+
+
+    function disconnectWebSocket() {
+
+        if (stompClient) {
+
+            stompClient.deactivate();
+
+            document.getElementById("connectionStatus").innerText =
+                "Disconnected";
+
+        }
+    }
+
+</script>
+
+</body>
+</html>
