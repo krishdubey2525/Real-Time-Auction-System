@@ -11,6 +11,7 @@ Sellers can create and manage auctions, while buyers can browse auctions and pla
 ## ✨ Key Features
 
 ### 👤 User Management
+
 - User registration and login.
 - Secure password hashing using BCrypt.
 - Role-based access control (BUYER and SELLER).
@@ -18,6 +19,7 @@ Sellers can create and manage auctions, while buyers can browse auctions and pla
 - CSRF protection.
 
 ### 🏷️ Auction Management
+
 - Create new auctions.
 - View available auctions.
 - View detailed auction information.
@@ -29,6 +31,7 @@ Sellers can create and manage auctions, while buyers can browse auctions and pla
   - CANCELLED
 
 ### 💰 Bidding System
+
 - Buyers can place bids on active auctions.
 - Bid amount validation.
 - Prevents sellers from bidding on their own auctions.
@@ -38,6 +41,7 @@ Sellers can create and manage auctions, while buyers can browse auctions and pla
 - Automatic 30-second inactivity countdown after the first valid bid, subject to the auction's scheduled end time.
 
 ### ⚙️ Backend Features
+
 - RESTful API architecture.
 - Layered architecture (Controller, Service, Repository).
 - Centralized exception handling.
@@ -45,6 +49,7 @@ Sellers can create and manage auctions, while buyers can browse auctions and pla
 - WebSocket configuration for real-time communication.
 
 ### 🧪 Testing
+
 - JUnit 5 for unit testing.
 - Mockito for mocking dependencies.
 - Spring Boot integration testing.
@@ -67,7 +72,7 @@ Sellers can create and manage auctions, while buyers can browse auctions and pla
 | API Testing | Postman |
 | Version Control | Git, GitHub |
 
-## 🏗️ Project Architecture
+## 🏗️ Project Structure
 
 ```text
 Real-Time-Auction-System/
@@ -114,55 +119,12 @@ Make sure you have installed:
 - Maven
 - Node.js and npm
 - MySQL Server
-- Git
 
-### 1. Clone the Repository
+### 1. Run the Spring Boot Backend
 
-```bash
-git clone https://github.com/krishdubey2525/Real-Time-Auction-System.git
-```
+From the project root, execute:
 
-Navigate into the project:
-
-```bash
-cd Real-Time-Auction-System
-```
-
-### 2. Configure MySQL
-
-Create a database:
-
-```sql
-CREATE DATABASE auction_db;
-```
-
-Create your local configuration file:
-
-`src/main/resources/application.properties`
-
-Add the following configuration and replace the placeholders with your own MySQL credentials:
-
-```properties
-spring.application.name=auction-system
-server.port=8080
-
-spring.datasource.url=jdbc:mysql://localhost:3306/auction_db
-spring.datasource.username=YOUR_DB_USERNAME
-spring.datasource.password=YOUR_DB_PASSWORD
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=false
-spring.jpa.properties.hibernate.format_sql=true
-```
-
-**Note:** The actual `application.properties` file is intentionally excluded from this repository for security reasons.
-
-### 3. Run the Spring Boot Backend
-
-From the project root:
-
-```bash
+```cmd
 mvnw.cmd spring-boot:run
 ```
 
@@ -172,7 +134,7 @@ The backend will start at:
 http://localhost:8080
 ```
 
-### 4. Run the React Frontend
+### 2. Run the React Frontend
 
 Open another terminal:
 
@@ -192,7 +154,7 @@ http://localhost:5173
 
 To execute backend tests:
 
-```bash
+```cmd
 mvnw.cmd test
 ```
 
@@ -204,7 +166,7 @@ The project includes unit tests, integration tests, repository tests, and contro
 - Spring Security handles authentication and authorization.
 - Role-based access distinguishes buyers and sellers.
 - CSRF protection is enabled.
-- Database credentials are not committed to GitHub.
+- Database credentials are kept out of the GitHub repository.
 
 ## 👨‍💻 Author
 
@@ -215,3 +177,7 @@ GitHub: [@krishdubey2525](https://github.com/krishdubey2525)
 ## 📌 Project Status
 
 Developed as a full-stack Java portfolio project to demonstrate backend development, frontend integration, database management, application security, auction workflows, and software testing.
+
+---
+
+**Real-Time Auction & Bidding System — Bringing Competitive Bidding Online.** 🔨
